@@ -1,0 +1,353 @@
+<link rel="stylesheet" href="{{ asset('css/style.css') }}">
+
+<header class="header_wrap fixed-top header_with_topbar active">
+    <div class="top-header" style="">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center justify-content-center justify-content-md-start">
+                        <div class="me-3">
+                            <div class="ddOutOfVision" id="msdrpdd20_msddHolder"
+                                style="height: 0px; overflow: hidden; position: absolute;"><select name="countries"
+                                    class="custome_select" id="msdrpdd20" tabindex="-1">
+                                    <option value="USD" data-title="USD" ng-reflect-value="USD">USD</option>
+                                    <option value="EUR" data-title="EUR" ng-reflect-value="EUR">EUR</option>
+                                    <option value="GBR" data-title="GBR" ng-reflect-value="GBR">GBR</option>
+                                </select></div>
+                            <div class="dd ddcommon borderRadius" id="msdrpdd20_msdd" tabindex="0"
+                                style="width: 52px;">
+                                <div class="ddTitle borderRadiusTp"><span class="divider"></span><span
+                                        class="ddArrow arrowoff"></span><span class="ddTitleText "
+                                        id="msdrpdd20_title"><span
+                                            class="ddlabel">{{ session()->get('setting')?->currency }}</span><span
+                                            class="description" style="display: none;"></span></span></div><input
+                                    id="msdrpdd20_titleText" type="text" autocomplete="off"
+                                    class="text shadow borderRadius" style="display: none;">
+                                <div class="ddChild ddchild_ border shadow" id="msdrpdd20_child"
+                                    style="z-index: 9999; display: none; position: absolute; visibility: visible; height: 99px;">
+                                    <ul>
+                                        <li class="enabled _msddli_ selected" title="USD"><span class="ddlabel">
+                                                {{ session()->get('setting')?->currency }}</span>
+                                            <div class="clear"></div>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <ul class="contact_detail text-center text-lg-start">
+                            <li>
+                                <i class="ti-mobile"></i>
+                                <span> {{ session()->get('setting')?->phone }}</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-center text-md-end">
+                        <ul class="header_list">
+                            <li><a routerlink="/compare" ng-reflect-router-link="/compare" href="/compare"><i
+                                        class="ti-control-shuffle"></i><span>Compare</span></a></li>
+                            <li><a routerlink="/wishlist" ng-reflect-router-link="/wishlist" href="/wishlist"><i
+                                        class="ti-heart"></i><span>Wishlist</span></a></li>
+                            <li><a routerlink="/signin" ng-reflect-router-link="/signin" href="/signin"><i
+                                        class="ti-user"></i><span>Signin</span></a>
+                            </li>
+                            <li><a routerlink="/signup" ng-reflect-router-link="/signup" href="/signup"><i
+                                        class="ti-user"></i><span>Signup</span></a>
+                            </li>
+                            <li></li>
+                            <li></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="bottom_header dark_skin main_menu_uppercase">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg"><a routerlink="/" class="navbar-brand" ng-reflect-router-link="/"
+                    href="/">
+
+                    <a href="/" class="navbar-brand d-flex align-items-center">
+
+                        <!-- LOGO -->
+                        <img src="{{ Storage::url(session()->get('setting')?->imageUrl) }}" alt="Logo"
+                            class="img-fluid me-2 site-logo">
+
+                        <!-- NOM DU SITE -->
+                        <span class="site-title">
+                            {{ session()->get('setting')?->name }}
+                        </span>
+
+                    </a>
+
+                </a><button type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                    aria-expanded="false" class="navbar-toggler collapsed"><span
+                        class="ion-android-menu"></span></button>
+                <div id="navbarSupportedContent" class="navbar-collapse justify-content-end collapse" style="">
+                    <ul class="navbar-nav">
+                        <li class="dropdown"><a routerlink="/" class="nav-link" ng-reflect-router-link="/"
+                                href="/">Home</a></li>
+                        <li class="dropdown"><a href="#" data-bs-toggle="dropdown"
+                                class="dropdown-toggle nav-link active" aria-expanded="false">Pages</a>
+                            <div class="dropdown-menu">
+                                <ul>
+                                    <ul>
+                                        @foreach (session('pages.headPages', []) as $page)
+                                            <li>
+                                                <a class="dropdown-item nav-link nav_item" {{-- href="{{route('page',['page'=>$page->slug])}}"> --}}
+                                                    href="{{ route('page.show', $page->slug) }}">
+                                                    {{ $page->title }}
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </ul>
+                            </div>
+                        </li>
+                        {{-- <li class="dropdown dropdown-mega-menu"><a href="#" data-bs-toggle="dropdown"
+                                class="dropdown-toggle nav-link" aria-expanded="false">Products</a>
+                            <div class="dropdown-menu">
+                                <ul class="mega-menu d-lg-flex">
+                                    @foreach (session()->get('mega_menus')['categories'] as $category)
+                                        <li class="mega-menu-col col-lg-3">
+                                            <ul>
+                                                <li class="dropdown-header">
+                                                    {{ $category->name }}
+                                                <li>
+                                                    @foreach ($category->products as $product)
+                                                        <a class="dropdown-item nav-link nav_item"
+                                                            ng-reflect-router-link="/,product,bikini-unicolore-cte"
+                                                            href="{{ route('product', ['slug' => $product->slug]) }}">
+                                                            <img src="{{ Storage::url($product->imageUrls[0]) }}"
+                                                                width="35" height="35" alt="">
+                                                            {{ $product->name }}
+                                                        </a>
+                                                    @endforeach
+
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    @endforeach
+
+                                </ul>
+                                <div class="d-lg-flex menu_banners row g-3 px-3">
+                                    @foreach (session()->get('mega_menus')['mega_collections'] as $collection)
+                                        <div class="col-sm-4">
+                                            <div class="header-banner">
+                                                <img alt="menu_banner1"
+                                                    src="{{ Storage::url($collection->imageUrl) }}">
+                                                <div class="banne_info">
+                                                    <h6>{{ $collection->description }}</h6>
+                                                    <h4>{{ $collection->title }}</h4><a
+                                                        href="{{ $collection->buttonLink }}">{{ $collection->buttonText }}</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endforeach
+
+                                </div>
+                            </div>
+                        </li> --}}
+                        <li class="dropdown dropdown-mega-menu">
+
+                            <a href="#" data-bs-toggle="dropdown" class="dropdown-toggle nav-link"
+                                aria-expanded="false">
+
+                                Products
+
+                            </a>
+
+                            <div class="dropdown-menu">
+
+                                <!-- CATEGORIES -->
+                                <ul class="mega-menu d-lg-flex">
+
+                                    @foreach (session()->get('mega_menus')['categories'] as $category)
+                                        <li class="mega-menu-col col-lg-3">
+
+                                            <ul class="list-unstyled">
+
+                                                <li class="dropdown-header">
+                                                    {{ $category->name }}
+                                                </li>
+
+                                                @foreach ($category->products as $product)
+                                                    <li>
+
+                                                        <a class="dropdown-item nav-link nav_item"
+                                                            href="{{ route('product', ['slug' => $product->slug]) }}">
+
+                                                            <img src="{{ Storage::url($product->imageUrls[0]) }}"
+                                                                alt="{{ $product->name }}">
+
+                                                            <span>
+                                                                {{ $product->name }}
+                                                            </span>
+
+                                                        </a>
+
+                                                    </li>
+                                                @endforeach
+
+                                            </ul>
+
+                                        </li>
+                                    @endforeach
+
+                                </ul>
+
+                                <!-- BANNERS -->
+                                <div class="menu_banners row g-4 px-2">
+
+                                    @foreach (session()->get('mega_menus')['mega_collections'] as $collection)
+                                        <div class="col-lg-4 col-md-6">
+
+                                            <div class="header-banner">
+
+                                                <img alt="menu_banner1"
+                                                    src="{{ Storage::url($collection->imageUrl) }}">
+
+                                                <div class="banne_info">
+
+                                                    <h6>
+                                                        {{ $collection->description }}
+                                                    </h6>
+
+                                                    <h4>
+                                                        {{ $collection->title }}
+                                                    </h4>
+
+                                                    <a href="{{ $collection->buttonLink }}">
+
+                                                        {{ $collection->buttonText }}
+
+                                                    </a>
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    @endforeach
+
+                                </div>
+
+                            </div>
+
+                        </li>
+
+
+                        <li class="dropdown dropdown-mega-menu"><a routerlink="/shop-list" class="nav-link"
+                                ng-reflect-router-link="/shop-list" href="/shop-list">Shop</a></li>
+                        <li><a routerlink="/contact" class="nav-link nav_item" ng-reflect-router-link="/contact"
+                                href="/contact">Contact
+                                Us</a></li>
+                    </ul>
+                </div>
+                <ul class="navbar-nav attr-nav align-items-center">
+                    <li><a href="javascript:void(0);" class="nav-link search_trigger"><i
+                                class="linearicons-magnifier"></i></a>
+                        <div class="search_wrap"><span class="close-search"><i
+                                    class="ion-ios-close-empty"></i></span>
+                            <form novalidate="" class="ng-untouched ng-pristine ng-valid">
+                                <input type="text" placeholder="Search" id="search_input"
+                                    class="form-control"><button type="submit" class="search_icon"><i
+                                        class="ion-ios-search-strong"></i></button>
+                            </form>
+                        </div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                        <div class="search_overlay"></div>
+                    </li>
+                    <li class="dropdown cart_dropdown"><a href="#" data-bs-toggle="dropdown"
+                            class="nav-link cart_trigger"><i class="linearicons-cart"></i><span
+                                class="cart_count">31</span></a>
+                        <div class="cart_box dropdown-menu dropdown-menu-right">
+                            <ul class="cart_list">
+                                <li><a href="#" class="item_remove"><i class="ion-close"></i></a><a
+                                        href="#"><img width="50" height="50" alt="cart_thumb1"
+                                            src="/assets/files/culottes/culotte_5/36851533762117856286455670026456984987161761684087224828.webp">Culotte
+                                        en dentelle</a><span class="cart_quantity"> 11 x
+                                        <span class="cart_amount"><span
+                                                class="price_symbole">23,91&nbsp;€</span></span></span></li>
+                                <li><a href="#" class="item_remove"><i class="ion-close"></i></a><a
+                                        href="#"><img width="50" height="50" alt="cart_thumb1"
+                                            src="/assets/files/culottes/culotte_9/116945623386141314594418897879593148825527931684087225230.webp">Culotte
+                                        unicolore (sans couture)</a><span class="cart_quantity"> 4 x <span
+                                            class="cart_amount"><span
+                                                class="price_symbole">44,54&nbsp;€</span></span></span></li>
+                                <li><a href="#" class="item_remove"><i class="ion-close"></i></a><a
+                                        href="#"><img width="50" height="50" alt="cart_thumb1"
+                                            src="/assets/files/culottes/culotte_7/825380258783085919054835307976332473139779511684087224936.webp">Culotte
+                                        en dentelle</a><span class="cart_quantity"> 3 x
+                                        <span class="cart_amount"><span
+                                                class="price_symbole">17,17&nbsp;€</span></span></span></li>
+                                <li><a href="#" class="item_remove"><i class="ion-close"></i></a><a
+                                        href="#"><img width="50" height="50" alt="cart_thumb1"
+                                            src="/assets/files/970670668041335927385290724653240714148366921684565574162.webp">Bikini
+                                        unicolore côtelé</a><span class="cart_quantity"> 4
+                                        x <span class="cart_amount"><span
+                                                class="price_symbole">28,24&nbsp;€</span></span></span></li>
+                                <li><a href="#" class="item_remove"><i class="ion-close"></i></a><a
+                                        href="#"><img width="50" height="50" alt="cart_thumb1"
+                                            src="/assets/files/culottes/culotte_4/87087411019387380483560199609827534551691041684087224752.webp">Culotte
+                                        unicolore femme (sans couture)</a><span class="cart_quantity"> 2 x <span
+                                            class="cart_amount"><span
+                                                class="price_symbole">56,07&nbsp;€</span></span></span></li>
+                                <li><a href="#" class="item_remove"><i class="ion-close"></i></a><a
+                                        href="#"><img width="50" height="50" alt="cart_thumb1"
+                                            src="/assets/files/culottes/culotte_2/64690629656996101166169787112869964617448491684087224479.webp">Tanga
+                                        unicolore</a><span class="cart_quantity"> 3 x <span class="cart_amount"><span
+                                                class="price_symbole">38,84&nbsp;€</span></span></span></li>
+                                <li><a href="#" class="item_remove"><i class="ion-close"></i></a><a
+                                        href="#"><img width="50" height="50" alt="cart_thumb1"
+                                            src="/assets/files/culottes/culotte_8/10518988473111520886581236853833613928085898971684087225041.webp">Culotte
+                                        en dentelle</a><span class="cart_quantity"> 1 x
+                                        <span class="cart_amount"><span
+                                                class="price_symbole">58,43&nbsp;€</span></span></span></li>
+                                <li><a href="#" class="item_remove"><i class="ion-close"></i></a><a
+                                        href="#"><img width="50" height="50" alt="cart_thumb1"
+                                            src="/assets/files/culottes/culotte_3/6138170893214881132536005127536132168491807951684087224669.webp">Culotte
+                                        à blocs de couleurs en dentelle</a><span class="cart_quantity"> 3 x <span
+                                            class="cart_amount"><span
+                                                class="price_symbole">54,95&nbsp;€</span></span></span></li>
+                            </ul>
+                            <div class="cart_footer">
+                                <p class="cart_total"><strong>Subtotal:</strong><span class="cart_price"><span
+                                            class="price_symbole"></span></span>1 057,58&nbsp;€ </p>
+                                <p class="cart_buttons"><a routerlink="/cart" class="btn btn-fill-line view-cart"
+                                        ng-reflect-router-link="/cart" href="/cart">View Cart</a><a
+                                        routerlink="/checkout" class="btn btn-fill-out checkout"
+                                        ng-reflect-router-link="/checkout" href="/checkout">Checkout</a></p>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
